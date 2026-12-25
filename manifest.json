@@ -1,0 +1,16 @@
+{
+  "name": "小邦報報資訊早餐",
+  "short_name": "小邦早報",
+  "description": "每天早上 8 點更新的股市與國外旅遊資訊早餐",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f5ef",
+  "theme_color": "#1d4e89",
+  "icons": [
+    {
+      "src": "cover_2026-12-25.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg"
+    }
+  ]
+}

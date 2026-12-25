@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小邦早報" />
+  <meta name="theme-color" content="#1d4e89" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="cover_2026-12-25.jpg" />
+  <title>小邦報報資訊早餐｜2026-12-25</title>
+  <style>
+    :root {
+      --bg: #f8f5ef;
+      --card: #ffffff;
+      --ink: #1e2430;
+      --muted: #596273;
+      --accent: #1d4e89;
+      --accent-soft: #e9f1fa;
+      --travel: #b84f2c;
+      --travel-soft: #fdf0ea;
+      --border: #e4dfd4;
+      --font-size: 18px;
+    }
+    body.dark {
+      --bg: #141820;
+      --card: #1d2330;
+      --ink: #eef2f7;
+      --muted: #9aa7ba;
+      --accent: #7ab3f0;
+      --accent-soft: #1f334c;
+      --travel: #f0916f;
+      --travel-soft: #3a2620;
+      --border: #2c3545;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: var(--font-size);
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 245, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    body.dark .topbar {
+      background: rgba(20, 24, 32, 0.94);
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .ctrl-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 5px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 60px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #1d4e89 0%, #2c6ea3 58%, #c95f3c 100%);
+      border-radius: 22px;
+      overflow: hidden;
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(29, 78, 137, 0.16);
+      margin-bottom: 18px;
+    }
+    .hero img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .hero-body {
+      padding: 18px 20px 22px;
+    }
+    .date-pill {
+      display: inline-block;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.5em;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 0.85em;
+      opacity: 0.94;
+    }
+    .audio-card {
+      background: #1e2430;
+      color: #fff;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .audio-card h2 {
+      margin: 0 0 4px;
+      font-size: 1em;
+    }
+    .audio-card p {
+      margin: 0 0 10px;
+      font-size: 0.78em;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .audio-card audio {
+      width: 100%;
+      height: 44px;
+    }
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+    }
+    .box h2 {
+      margin: 0 0 14px;
+      font-size: 1.1em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .headlines {
+      margin: 0;
+      padding-left: 22px;
+    }
+    .headlines li {
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .headlines li:last-child { margin-bottom: 0; }
+    .tag {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 8px;
+    }
+    .tag-stock { background: var(--accent-soft); color: var(--accent); }
+    .tag-travel { background: var(--travel-soft); color: var(--travel); }
+    .item {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 18px;
+    }
+    .item:first-of-type {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+    .item-title {
+      margin: 0 0 8px;
+      font-size: 1.05em;
+      font-weight: 800;
+      line-height: 1.48;
+    }
+    .fact, .insight {
+      margin: 8px 0;
+    }
+    .insight {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 12px 12px 0;
+    }
+    .insight.travel {
+      background: var(--travel-soft);
+      border-left-color: var(--travel);
+    }
+    .meta {
+      margin-top: 10px;
+      font-size: 0.78em;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .meta a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .meta a.travel-link { color: var(--travel); }
+    .snapshot {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      font-size: 0.85em;
+      line-height: 1.65;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.78em;
+      color: var(--muted);
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <span class="brand">☕ 小邦早報</span>
+    <div class="controls">
+      <button class="ctrl-btn" onclick="changeFont(-2)" aria-label="縮小字體">A-</button>
+      <button class="ctrl-btn" onclick="changeFont(2)" aria-label="放大字體">A+</button>
+      <button class="ctrl-btn" id="themeBtn" onclick="toggleTheme()" aria-label="切換深淺色">🌙</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <img src="cover_2026-12-25.jpg" alt="小邦報報資訊早餐封面圖" />
+      <div class="hero-body">
+        <span class="date-pill">2026-12-25 週五 · 台北時間</span>
+        <h1>小邦報報資訊早餐</h1>
+        <p class="subtitle">股票市場 × 國外旅遊｜過去 24 小時精選</p>
+      </div>
+    </header>
+
+    <section class="audio-card">
+      <h2>🎙️ 雙人電台（約 3 分半）</h2>
+      <p>小晨（講事實）× 阿哲（追問對我有什麼用）· 點播放即可收聽</p>
+      <audio controls preload="metadata" src="radio_2026-12-25.mp3"></audio>
+    </section>
+
+    <section class="box">
+      <h2>☕ 一眼頭條</h2>
+      <ol class="headlines">
+        <li>通膨與升息預期拉鋸：聯準會偏好的通膨指標升至 3.3%，美元邁向 2022 年來最強年度表現，日圓於 161 區間震盪。</li>
+        <li>赴日成本與天氣雙提醒：日本 4 座機場明年調漲設施使用費（成田漲 26%），且最強寒波來襲需警戒大雪。</li>
+        <li>年末出國優惠開跑：韓國觀光公社抽出 20 張免費來回機票，北海道自駕租車也推出 8 折優惠至明年 2 月底。</li>
+      </ol>
+    </section>
+
+    <section class="box">
+      <h2><span class="tag tag-stock">股市</span> 股票市場與宏觀風向</h2>
+
+      <article class="item">
+        <h3 class="item-title">1. 美投侃新聞談「華爾街白忙一年」與 AI 議題</h3>
+        <p class="fact"><strong>發生了什麼：</strong>美投侃新聞今日清晨發布新影片，聚焦年度美股機構表現與 AI 產業動向（YouTube RSS 僅含標題與說明，未附逐字字幕）。</p>
+        <p class="insight"><strong>對我意味著什麼：</strong>年末盤點期可以回頭檢視 AI 相關持股的實際財報兌現度，而非只看題材熱度。</p>
+        <div class="meta">
+          <span>2026-12-25 06:54</span>
+          <span>美投侃新聞</span>
+          <a href="https://www.youtube.com/watch?v=4FxtSEwJZ8U" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <h3 class="item-title">2. AI 建置成本推升通膨，聯準會偏好指標升至 3.3%</h3>
+        <p class="fact"><strong>發生了什麼：</strong>據 BigGo Finance 報導，AI 基礎建設擴張成為新的通膨推手，聯準會偏好的通膨指標升至 3.3%，創三年以來新高。</p>
+        <p class="insight"><strong>對我意味著什麼：</strong>通膨黏著度升高代表利率可能維持高檔更久，高估值成長股的波動風險仍須留意。</p>
+        <div class="meta">
+          <span>2026-12-24 17:37</span>
+          <span>BigGo Finance</span>
+          <a href="https://news.google.com/rss/articles/CBMidkFVX3lxTFB2dlR4R0hJVXZ4Vmx6YU1EUHEyUW15andxZm9CU2tERTd5aER2RldobHp1d2Z6LXlLRGhJM0lHUTlJSUl2WlJPS3Q5dng5dmJId1RsVUtvMFEzMjV2S2ZnMnRNRk5xRG4zWHlCODJGank1dnByQlE?oc=5" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <h3 class="item-title">3. 油價下跌帶動 11 月 CPI 降溫，1 月利率決策仍是五五波</h3>
+        <p class="fact"><strong>發生了什麼：</strong>據 Stocktwits 報導，美國 11 月 CPI 因汽油價格下跌而回落；前聯準會官員 Bullard 指出，明年 1 月是否升息仍是「五五波」。</p>
+        <p class="insight"><strong>對我意味著什麼：</strong>單一月份的油價回落還不足以讓利率走向明朗，後續核心通膨與就業數據仍是觀察重點。</p>
+        <div class="meta">
+          <span>2026-12-25 08:02</span>
+          <span>Stocktwits</span>
+          <a href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxQQmtHQ1JBTFJPVDVtanBEQ0kwWG5JRUp5OEpDejR0X2lwLWRTOTd1WWxQdzVqdVcwVmQ4UjFaZnEyZ0RJOGRWWDAzX1BQUjJuQUxITGYyY1VBZVQ1MkdwVnd0Q0FRYW12eG9FeGVVd3F4enNyTklHX3d3NXlYbXVzYXdsZEs1dW84dGoybjc3bXF2cWZ3VWVlNHRRVjhOMThUWjhacEFYcDNhZWd4dWtlTU5ZcC1sTG13Ty1xbkJIQTRYU0dyNFdpNUN2LURkX1NDc0MzanVZbGFrSDFYd2dzbjEzNmZsVC10cHpFRER0eFZ3aGlqZTQ1aFVISjNDQQ?oc=5" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <h3 class="item-title">4. 聯準會預期轉向，美元邁向 2022 年來最強年度表現</h3>
+        <p class="fact"><strong>發生了什麼：</strong>據 azat.tv 報導，隨著市場重新評估聯準會的利率路徑，美元指數正邁向自 2022 年以來最佳年度漲幅。</p>
+        <p class="insight"><strong>對我意味著什麼：</strong>美元強勢除了影響外資對非美股市的配置，也讓台幣持有人兌換日圓等外幣相對划算。</p>
+        <div class="meta">
+          <span>2026-12-25 08:15</span>
+          <span>azat.tv</span>
+          <a href="https://news.google.com/rss/articles/CBMiakFVX3lxTFBqOVBOSXh4czUyRFFkS3owSVdvaVhZX2g0YkJBOVY1dlNodGh3NHkzV2hsdFktYXE0OXhpNTFEMUh4bkN4bDdmQlFXOGRYNElUYi1kU2dMZDNzX2NjUDFENnhFMmJVaEFxVkE?oc=5" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </article>
+
+      <div class="snapshot">
+        <strong>美國財政部殖利率快照（2026-12-24 交易日）：</strong><br />
+        3 月期 4.46%｜2 年期 4.85%｜10 年期 5.04%｜30 年期 5.43%<br />
+        ※ 投資欄位僅呈現客觀數據，不構成任何買賣建議。
+      </div>
+    </section>
+
+    <section class="box">
+      <h2><span class="tag tag-travel">旅遊</span> 國外旅遊訊息</h2>
+
+      <article class="item">
+        <h3 class="item-title">1. 日本 4 機場明年調漲設施使用費：成田漲 26%</h3>
+        <p class="fact"><strong>發生了什麼：</strong>據 ETtoday旅遊雲報導，日本 4 座機場將於明年調漲旅客設施使用費，成田機場漲幅達 26%，廣島機場將多收 2,520 日圓。</p>
+        <p class="insight travel"><strong>對我意味著什麼：</strong>明年打算飛日本的朋友，如果在調漲前就能確定行程提早開票，可省下部分機場規費。</p>
+        <div class="meta">
+          <span>2026-12-24 11:41</span>
+          <span>ETtoday旅遊雲</span>
+          <a class="travel-link" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9iSzR4Y2VOX0pER21fQWxfSHZ3RmtDbXV0WGxHQVpMT0FtMS1KYnhPTDBiNUxHLVVDTFlqTktFS2dncnI2R1NaSnRadXVFbE56Z1dyY1dTblBUUdIBT0FVX3lxTE5ZSWhvOW1OeDFrdUM4NWphOXFCek00RUUwSzhVVnZEOG5mTUlYYXJOaUJHbjJUMExQRUhyTVhva3Y1NzNsMmNWRkkzUkR6X3M?oc=5" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <h3 class="item-title">2. 赴日旅遊注意最強寒波，東京大阪也有機會降雪</h3>
+        <p class="fact"><strong>發生了什麼：</strong>據聯合新聞網（UDN）報導，近期最強寒波接近日本，部分地區警戒大雪，連東京與大阪都有可能降雪。</p>
+        <p class="insight travel"><strong>對我意味著什麼：</strong>最近要飛日本的人務必預留交通延誤緩衝時間，並準備防滑鞋與保暖衣物。</p>
+        <div class="meta">
+          <span>2026-12-25 07:22</span>
+          <span>UDN</span>
+          <a class="travel-link" href="https://news.google.com/rss/articles/CBMiUEFVX3lxTFAwM1EwWklCREtFOXVRMzB3b2s3TUZPR1pmNVNqLUtBQjV1dHNBSG9FWmpMQU9ZeW1uMGJpUGhMNDVTRkYxcHlPakhhMUZqdHRL0gFWQVVfeXFMT1BnVzRJb3FoRkljZXA1dlVOTVhkTWd4M1JLdDdEaEU2aFFTb0drV1A2ZmNxWDhEM1BJSDEyMlhrLUtERks2MU1za3V4ZGhlUTlEVEEyUVE?oc=5" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <h3 class="item-title">3. 日圓匯率反彈至 161 日圓後半，區間小幅波動</h3>
+        <p class="fact"><strong>發生了什麼：</strong>據 BigGo 財經報導，美元兌日圓在部位調整帶動買盤下反彈至 161 日圓後半區間，美國升息預期仍壓抑日圓上行。</p>
+        <p class="insight travel"><strong>對我意味著什麼：</strong>有赴日規劃可採分批換匯分散風險，不用急著一次押注最低點。</p>
+        <div class="meta">
+          <span>2026-12-25 06:23</span>
+          <span>BigGo 財經</span>
+          <a class="travel-link" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE0zYktBeEF1WlR5SjFYaXhIR253UWVWd0wyUDg2Y2VKRVVhdjFjU0E4YkpETHZ6QnIwM3NrV2U0b29mRTJHWnE3S3lSRVJBUjRvMURYaTdZNTFhN0owTkQ3UGVxX1hmQlg2Vk56Vm43OWVMaHdjaGhjQkpB?oc=5" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <h3 class="item-title">4. 韓國觀光公社年末抽獎：送 20 張免費來回機票</h3>
+        <p class="fact"><strong>發生了什麼：</strong>台灣旅客訪韓有望突破 232 萬人次，韓國觀光公社推出年末活動，留言與填問卷即可抽 20 張免費韓國來回機票。</p>
+        <p class="insight travel"><strong>對我意味著什麼：</strong>有考慮明年去韓國的人可以順手參加抽獎，省一筆旅費預算。</p>
+        <div class="meta">
+          <span>2026-12-24 11:15</span>
+          <span>關鍵評論網</span>
+          <a class="travel-link" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE5URk81QlBDbHZZbDJkM2R6T0Q5QXBYNjhtSnVySGlGYmFleWRnLUlud0N0Vi1zOFVDQkx0cWc2czJfVEQ0RGNCdHFscC1JNW82cnhibA?oc=5" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </article>
+
+      <article class="item">
+        <h3 class="item-title">5. 北海道自駕租車 8 折優惠至明年 2 月底（限 180 名）</h3>
+        <p class="fact"><strong>發生了什麼：</strong>據報新聞報導，北海道自駕租車推出 8 折優惠至明年 2 月底，甲地租乙地還手續費半價，限額 180 名。</p>
+        <p class="insight travel"><strong>對我意味著什麼：</strong>冬季北海道自駕可留意名額；雪地開車務必加購雪胎與完整保險。</p>
+        <div class="meta">
+          <span>2026-12-24 11:28</span>
+          <span>報新聞 Mega News</span>
+          <a class="travel-link" href="https://news.google.com/rss/articles/CBMi6gJBVV95cUxOLUQ1blFvTHFxSVNEMGlKbDI2X0ljNEVLbDlrOVZ1YWZuX1VmM0lZM0xMaHpXVWFVemV5Y01DZms1OS1OVkNlNzVQNFRGd2h6LUs2Rm83a2tHYXY0alhHVjhEOEtQM1AwaDk3TjBnSXBBc3doWlZqOUJva043Rmw2dFdjN1hITjd5dTlMb2RPMlVHaXFkQ2syV1lXQTFsWHM3NXJxZDhWSm1JWkpBQ3VxaG1BYm9UOXFvY2gtajBHcmFGNGhOc1FWUlRhcFlTV2hlUFFITy1NTXAzZVFnRnlFdkFBVHdkTGNaQWc3VHN5ZFhFMXAtQzV2clFjSDVXcFJfYUtlNUpvOXVYaFZPYjFqV0RZVkJKVy1JYjFHS1NtY1hoWDZRTjMxYm9tSTBsMmd6T2RYYlV6VGVpOXRnTW5Iclp4Mkd5VlN1WlpUN05zQTJONWhXM0JxNUJyU0NCWXFpZk10MENWckxoZw?oc=5" target="_blank" rel="noopener">看原文 ↗</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="box">
+      <h2>🛡️ 出行安全小叮嚀</h2>
+      <p class="fact">• <strong>飛安提醒：</strong>一班韓國廉航飛北海道航班發生行動電源起火，幸已迅速撲滅無人傷（<a href="https://news.google.com/rss/articles/CBMihANBVV95cUxQVHlsdHBDdElYeDg1Sk5rLWlVQ3VmTWxMUGd4M05QZXQ3Z1ZRd1hxZTBIVW5taHVFQ2tubEM5cUhBUzlfM3hNMjBUZ1BLWkhfRVBFQVpNb2Z5QnYta2NiTGpzWU1HWl9kSGNyZGEzbmNOaHprMlRiWEJyT1JFNjctSHp6TnJ4OGt2dWs2MTZYZVNnRUFrb0ZNaE02LUZJUGk4c1Bsb2g4Y3dMZ1Y3bHIyWnJwd3pvSkZ0Y3k0ZkV0Z0lvU2FBamphN0R6clZYajhNd05nUTBWSmRQMTBkaHRqb0loc0FaYVAzbzBjSXQyM3A1ejA0ckRhcXdoZWdSdUNPZzJNVk1uRzVRTW5ZcnhlVHN5QWVtM1JZcWdCMktxcGZfbWJkMkcwNXlTWDdxLS1BY1ZKMkdickdzbTVZcjNTazlBTENJZXBwMXNqaUNabzNKa3VlMy1ZLXR6dTNtbTFOMmJjYVhQbTZWNUl5Q0hoUjZxS3JaUXJoc1ZMT3VuZVZydmVY?oc=5" target="_blank" rel="noopener">原文</a>）。搭機行動電源務必隨身攜帶。</p>
+      <p class="fact">• <strong>區域安全：</strong>巴基斯坦昨日發生攻擊事件（<a href="https://news.google.com/rss/articles/CBMizwJBVV95cUxQN0N3YWpPcXZoZkJ5cEtYb3dRTFlWUkxFSGw1Z3pQTktaNEZPSVFESnpDWGFCREJldGVPVFlPU0c3bVdycGY5cjNDdGlkN2RTOFpXU2RyMmdQS1d2dWJkQVZHU09qSTlYaFFIUmFOVkVMSVdUVEdBd1JsWTJtTFY2TS1zR2xfQ09YeS1OMWxibXlVNDA5OGpEN3ZTVEdzWm9XMHFGVEd5MGxDYWxRVUo3dXpDTmpPUHJsdHJLSjZ0RkphYUplZXdyV081c2QzNlJiZ1NoT01JR3ppRDBQN0sxLWtVang1ZW1sMWFQeGxVZ25PLXZCOENuX2xRZ1prZzJkYXJ3SkROZlVrYkNaZVk5MjI0cEljWW1sS3FRSzhqTUg5aWloNDg2S182R1B6bEVndWRfSU1DanNHUm1ZVVJGZG1OT0NMM1NLUlhydDNUOA?oc=5" target="_blank" rel="noopener">原文</a>），前往南亞前請先確認外交部最新旅遊警示。</p>
+    </section>
+
+    <footer class="footer">
+      小邦報報資訊早餐｜每天早上 08:00 更新<br />
+      點右上角 <strong>A- / A+</strong> 調整字體大小 · 點 <strong>🌙</strong> 切換深色模式<br />
+      今日體檢：10 / 10 來源正常連線
+    </footer>
+  </main>
+
+  <script>
+    const savedSize = parseInt(localStorage.getItem('breakfast_font') || '18', 10);
+    document.documentElement.style.setProperty('--font-size', savedSize + 'px');
+    let curSize = savedSize;
+    function changeFont(delta) {
+      curSize = Math.min(26, Math.max(15, curSize + delta));
+      document.documentElement.style.setProperty('--font-size', curSize + 'px');
+      localStorage.setItem('breakfast_font', String(curSize));
+    }
+    const isDark = localStorage.getItem('breakfast_dark') === '1';
+    if (isDark) {
+      document.body.classList.add('dark');
+      document.getElementById('themeBtn').textContent = '☀️';
+    }
+    function toggleTheme() {
+      const dark = document.body.classList.toggle('dark');
+      localStorage.setItem('breakfast_dark', dark ? '1' : '0');
+      document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
+    }
+  </script>
+</body>
+</html>
